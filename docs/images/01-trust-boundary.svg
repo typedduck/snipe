@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="snipe: who may log in is not who may reconfigure"><title>snipe: who may log in is not who may reconfigure</title>
+<style>
+.t{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328;white-space:pre}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.s{fill:#59636e}
+.host{fill:#f6f8fa;stroke:#d1d9e0}
+.pod{fill:#ffffff;stroke:#d1d9e0}
+.user{fill:#ddf4ff;stroke:#218bff}
+.agent{fill:#fbefff;stroke:#a475f9}
+.secret{fill:#fff8c5;stroke:#bf8700}
+.build{fill:#fff1e5;stroke:#fb8f44}
+.ok{fill:#dafbe1;stroke:#1a7f37}
+.bad{fill:#ffebe9;stroke:#cf222e}.badt{fill:#cf222e}
+.ln{stroke:#59636e;fill:none;stroke-width:1.5}
+.ah{fill:#59636e}
+@media (prefers-color-scheme: dark){
+.t{fill:#e6edf3}.s{fill:#9198a1}
+.host{fill:#151b23;stroke:#3d444d}
+.pod{fill:#0d1117;stroke:#3d444d}
+.user{fill:#0c2d6b;stroke:#4493f8}
+.agent{fill:#2b1a4a;stroke:#ab7df8}
+.secret{fill:#3a2f00;stroke:#d29922}
+.build{fill:#3d1e00;stroke:#f0883e}
+.ok{fill:#0f2f1c;stroke:#3fb950}
+.bad{fill:#3c0f12;stroke:#f85149}.badt{fill:#f85149}
+.ln{stroke:#9198a1}.ah{fill:#9198a1}
+}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="t" x="20" y="34" font-size="20" font-weight="700" text-anchor="start">snipe: who may log in is not who may reconfigure</text>
+<text class="t s" x="20" y="56" font-size="13" font-weight="400" text-anchor="start">SSH&#x27;s authorized_keys decide who may log in. snipe&#x27;s own decide what runs as root, and the playbook crosses the login user sealed.</text>
+<rect class="host" x="20" y="80" width="270" height="380" rx="10" stroke-width="1.5"/>
+<text class="t" x="36" y="106" font-size="15" font-weight="700" text-anchor="start">Your machine</text>
+<text class="t s" x="36" y="125" font-size="12.5" font-weight="400" text-anchor="start">the controller, on Linux or macOS</text>
+<rect class="pod" x="36" y="142" width="238" height="28" rx="6" stroke-width="1.5"/>
+<text class="t m" x="48" y="160.5" font-size="12" font-weight="400" text-anchor="start">snipe</text>
+<rect class="secret" x="36" y="180" width="238" height="44" rx="6" stroke-width="1.5"/>
+<text class="t" x="48" y="198" font-size="12" font-weight="400" text-anchor="start">signing key</text>
+<text class="t s" x="48" y="215" font-size="11.5" font-weight="400" text-anchor="start">Ed25519 or RSA-PSS</text>
+<rect class="pod" x="36" y="232" width="238" height="44" rx="6" stroke-width="1.5"/>
+<text class="t m" x="48" y="250" font-size="12" font-weight="400" text-anchor="start">~/.ssh/known_hosts</text>
+<text class="t s" x="48" y="267" font-size="11.5" font-weight="400" text-anchor="start">the host key, never trusted on first use</text>
+<text class="t" x="36" y="308" font-size="12.5" font-weight="400" text-anchor="start">① verify the host key first</text>
+<text class="t" x="36" y="330" font-size="12.5" font-weight="400" text-anchor="start">② sign for this host, this run,</text>
+<text class="t" x="36" y="347" font-size="12.5" font-weight="400" text-anchor="start">     and a short expiry</text>
+<text class="t" x="36" y="369" font-size="12.5" font-weight="400" text-anchor="start">③ seal to that host key</text>
+<text class="t" x="36" y="436" font-size="12.5" font-weight="400" text-anchor="start">⑧ verify the answer&#x27;s signature</text>
+<rect class="host" x="350" y="80" width="590" height="380" rx="10" stroke-width="1.5"/>
+<text class="t" x="366" y="106" font-size="15" font-weight="700" text-anchor="start">Remote host</text>
+<text class="t s" x="366" y="125" font-size="12.5" font-weight="400" text-anchor="start">systemd Linux: Debian, Ubuntu, Fedora, RHEL</text>
+<rect class="user" x="366" y="142" width="250" height="302" rx="8" stroke-width="1.5"/>
+<text class="t" x="380" y="164" font-size="14" font-weight="700" text-anchor="start">SSH login user</text>
+<text class="t s" x="380" y="182" font-size="12" font-weight="400" text-anchor="start">stages the archive and carries it</text>
+<rect class="pod" x="380" y="196" width="222" height="44" rx="6" stroke-width="1.5"/>
+<text class="t m" x="392" y="214" font-size="12" font-weight="400" text-anchor="start">~/.ssh/authorized_keys</text>
+<text class="t s" x="392" y="231" font-size="11.5" font-weight="400" text-anchor="start">who may log in</text>
+<rect class="ok" x="380" y="252" width="222" height="44" rx="6" stroke-width="1.5"/>
+<text class="t m" x="392" y="270" font-size="12" font-weight="400" text-anchor="start">/tmp/snipe-&lt;rand&gt;/  0700</text>
+<text class="t s" x="392" y="287" font-size="11.5" font-weight="400" text-anchor="start">sealed archive and its signature</text>
+<text class="t" x="380" y="326" font-size="12" font-weight="400" text-anchor="start">sees its size, not its content</text>
+<text class="t" x="380" y="346" font-size="12" font-weight="400" text-anchor="start">a changed byte fails the signature</text>
+<text class="t" x="380" y="366" font-size="12" font-weight="400" text-anchor="start">sudo runs one binary: the agent</text>
+<rect class="agent" x="636" y="142" width="288" height="302" rx="8" stroke-width="1.5"/>
+<text class="t" x="650" y="164" font-size="14" font-weight="700" text-anchor="start">root: snipe-agent</text>
+<text class="t s" x="650" y="182" font-size="12" font-weight="400" text-anchor="start">runs only what a trusted key signed</text>
+<rect class="secret" x="650" y="196" width="260" height="44" rx="6" stroke-width="1.5"/>
+<text class="t m" x="662" y="214" font-size="12" font-weight="400" text-anchor="start">/etc/snipe/authorized_keys</text>
+<text class="t s" x="662" y="231" font-size="11.5" font-weight="400" text-anchor="start">who may reconfigure this host</text>
+<rect class="pod" x="650" y="252" width="260" height="44" rx="6" stroke-width="1.5"/>
+<text class="t m" x="662" y="270" font-size="12" font-weight="400" text-anchor="start">/etc/ssh/ssh_host_*_key</text>
+<text class="t s" x="662" y="287" font-size="11.5" font-weight="400" text-anchor="start">opens the seal, signs the answer</text>
+<text class="t" x="650" y="326" font-size="12.5" font-weight="400" text-anchor="start">④ verify signature, host, expiry</text>
+<text class="t" x="650" y="348" font-size="12.5" font-weight="400" text-anchor="start">⑤ open the seal and extract</text>
+<text class="t" x="650" y="370" font-size="12.5" font-weight="400" text-anchor="start">⑥ run the actions as root</text>
+<text class="t" x="650" y="392" font-size="12.5" font-weight="400" text-anchor="start">⑦ sign the answer</text>
+<path class="ln" d="M290,274 L364,274" marker-end="url(#a)"/>
+<text class="t s" x="320" y="266" font-size="11.5" font-weight="400" text-anchor="middle">ssh, scp</text>
+<path class="ln" d="M616,362 L635,362" marker-end="url(#a)"/>
+<path class="ln" d="M780,444 L780,508 L155,508 L155,462" marker-end="url(#a)"/>
+<text class="t" x="467" y="500" font-size="12.5" font-weight="400" text-anchor="middle">the answer, signed with the host key</text>
+<text class="t s" x="467" y="530" font-size="12" font-weight="400" text-anchor="middle">a forged, replayed or missing answer is reported as unauthenticated, never as success</text></svg>
